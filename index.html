@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeTest Channel — AI Life Agent Demo</title>
+  <style>
+    :root {
+      --bg: #eef1f4;
+      --card: rgba(255,255,255,0.78);
+      --card-strong: rgba(255,255,255,0.92);
+      --text: #101828;
+      --muted: #667085;
+      --line: rgba(16,24,40,0.08);
+      --navy: #23344d;
+      --blue: #6b8ecf;
+      --purple: #8c83ff;
+      --pink: #ff7eb6;
+      --green: #40c79a;
+      --orange: #ff9f43;
+      --red: #ff6467;
+      --shadow: 0 18px 40px rgba(31, 41, 55, 0.10);
+      --shadow-soft: 0 10px 24px rgba(31, 41, 55, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max: 1240px;
+      --tv-w: 1060px;
+      --tv-h: 660px;
+      --screen-w: 790px;
+      --screen-h: 470px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(140,131,255,0.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(255,126,182,0.16), transparent 24%),
+        linear-gradient(180deg, #f7f8fb 0%, #eef1f4 100%);
+    }
+
+    .page-shell {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-chip {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-card, .panel, .info-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-card {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(64,199,154,0.55);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(64,199,154,0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(64,199,154,0); }
+      100% { box-shadow: 0 0 0 0 rgba(64,199,154,0); }
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--navy), #37537c);
+      box-shadow: 0 12px 22px rgba(35,52,77,0.22);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.8);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid var(--line);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .metric span { color: var(--muted); font-size: 13px; }
+
+    .hero-side {
+      padding: 24px;
+      min-height: 100%;
+      display: grid;
+      gap: 16px;
+    }
+
+    .mini-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mini-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .signal {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--line);
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.78));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mini-card p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .mini-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .dot-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(140,131,255,0.14);
+      color: var(--purple);
+      font-size: 14px;
+    }
+
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3.5vw, 40px);
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 62ch;
+      line-height: 1.6;
+    }
+
+    .problem-grid, .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      padding: 22px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .info-card ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .demo-wrap {
+      display: grid;
+      gap: 18px;
+    }
+
+    .demo-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .tab.active {
+      color: white;
+      background: linear-gradient(135deg, var(--navy), #365273);
+      box-shadow: 0 10px 18px rgba(35,52,77,0.18);
+    }
+
+    .demo-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tv-shell {
+      position: relative;
+      width: min(100%, var(--tv-w));
+      min-height: var(--tv-h);
+      margin: 0 auto;
+      border-radius: 52px;
+      background: linear-gradient(135deg, #f08ab8 0%, #dc71a8 45%, #c85e96 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.35),
+        inset 0 -6px 18px rgba(110, 35, 124, 0.18),
+        0 30px 60px rgba(107, 56, 95, 0.25);
+      padding: 42px 60px;
+      overflow: hidden;
+    }
+
+    .tv-shell::before {
+      content: "";
+      position: absolute;
+      inset: 18px 26px auto auto;
+      width: 86px;
+      height: 220px;
+      border-radius: 32px;
+      background: rgba(88, 49, 74, 0.18);
+      filter: blur(0.2px);
+    }
+
+    .tv-shell::after {
+      content: "";
+      position: absolute;
+      left: 26px;
+      bottom: 30px;
+      width: 120px;
+      height: 80px;
+      border-radius: 24px;
+      background: rgba(88, 49, 74, 0.14);
+    }
+
+    .tv-topline {
+      position: absolute;
+      inset: 18px 32px auto 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255,255,255,0.9);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      z-index: 2;
+    }
+
+    .tv-live {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.24);
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tv-live .pulse { width: 7px; height: 7px; }
+
+    .tv-screen {
+      position: relative;
+      width: min(100%, var(--screen-w));
+      min-height: var(--screen-h);
+      margin: 36px auto 0;
+      padding: 22px;
+      border-radius: 44px;
+      background: linear-gradient(180deg, #fdfdfd 0%, #f3f4f6 100%);
+      border: 10px solid rgba(190, 196, 203, 0.68);
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.9),
+        inset 0 -8px 18px rgba(0,0,0,0.06),
+        0 20px 40px rgba(61, 42, 56, 0.15);
+      overflow: hidden;
+    }
+
+    .tv-ui {
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 16px;
+    }
+
+    .ui-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1f2937, #4b5563);
+      position: relative;
+      box-shadow: var(--shadow-soft);
+      flex: 0 0 auto;
+    }
+
+    .avatar::before {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffd8c2;
+      left: 16px;
+      top: 10px;
+      box-shadow: 0 28px 0 6px #ffd8c2;
+    }
+
+    .avatar::after {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 20px;
+      background: #111827;
+      border-radius: 999px 999px 16px 16px;
+      left: 12px;
+      top: 8px;
+    }
+
+    .profile h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .profile p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #35558a;
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid rgba(53,85,138,0.12);
+    }
+
+    .screen-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .screen-title h2 {
+      margin: 0;
+      font-size: clamp(30px, 3vw, 44px);
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .screen-title p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .screen-mode {
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(17,24,39,0.04);
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .scenario-switch {
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(17,24,39,0.05);
+      border: 1px solid var(--line);
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .scenario-chip {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .scenario-chip.active {
+      background: linear-gradient(135deg, var(--navy), #365273);
+      color: white;
+      box-shadow: 0 10px 18px rgba(35,52,77,0.18);
+    }
+
+    .panel-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .persona-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+    }
+
+    .panel-card {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      box-shadow: var(--shadow-soft);
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .summary-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .summary-card h4,
+    .side-stack h4,
+    .sim-card h4,
+    .action-card h4 { margin: 0; }
+
+    .ai-summary {
+      padding: 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(140,131,255,0.12), rgba(107,142,207,0.10));
+      border: 1px solid rgba(140,131,255,0.12);
+      line-height: 1.6;
+      color: #344054;
+      font-size: 15px;
+    }
+
+    .stat-line { display: grid; gap: 9px; }
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .slider-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+      position: relative;
+    }
+    .slider-fill {
+      height: 100%;
+      width: 58%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #c9d7ef, #365273);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 10px 12px;
+      background: #f3f4f6;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .source-pill {
+      display: grid;
+      place-items: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .source-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-size: 16px;
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .mini-stat {
+      padding: 14px;
+      border-radius: 22px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .mini-stat span { color: var(--muted); font-size: 13px; }
+
+    .sim-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .sim-card {
+      position: relative;
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      gap: 12px;
+    }
+
+    .recommended-badge, .tone-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      border: 1px solid transparent;
+    }
+
+    .recommended-badge {
+      background: rgba(64,199,154,0.12);
+      color: #087a57;
+      border-color: rgba(64,199,154,0.18);
+    }
+
+    .tone-badge {
+      background: rgba(255,159,67,0.10);
+      color: #b25800;
+      border-color: rgba(255,159,67,0.18);
+    }
+
+    .path-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .city-art {
+      height: 82px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fbfdff, #eef2f7);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skyline {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 14px;
+      display: flex;
+      align-items: end;
+      gap: 6px;
+      height: 48px;
+    }
+
+    .tower {
+      width: 18px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #8ca3c7, #365273);
+    }
+
+    .opera {
+      position: absolute;
+      left: 22px;
+      bottom: 14px;
+      display: flex;
+      gap: 4px;
+      align-items: end;
+    }
+
+    .opera span {
+      width: 24px;
+      height: 30px;
+      background: linear-gradient(180deg, #f8fafc, #d7deea);
+      border: 2px solid #365273;
+      border-bottom: none;
+      border-radius: 100% 0 100% 0;
+      transform: rotate(-18deg);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 8px;
+    }
+
+    .timeline-labels {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+    }
+
+    .timeline-track::before, .timeline-track::after, .timeline-dot {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border: 2px solid #365273;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .timeline-track::before { left: 20%; }
+    .timeline-dot { left: 56%; }
+    .timeline-track::after { left: 88%; }
+
+    .indicators {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .indicator {
+      padding: 12px 10px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .indicator .label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    .ring-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ring {
+      --p: 72;
+      --ring-color: var(--green);
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: conic-gradient(var(--ring-color) calc(var(--p) * 1%), rgba(17,24,39,0.08) 0);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.04), 0 10px 22px rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    .ring::before {
+      content: "";
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: inset 0 1px 5px rgba(0,0,0,0.03);
+      position: absolute;
+    }
+
+    .ring-text {
+      position: relative;
+      text-align: center;
+      font-weight: 700;
+      line-height: 1.15;
+      z-index: 1;
+      font-size: 15px;
+    }
+
+    .ring-meta {
+      max-width: 170px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .action-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: stretch;
+    }
+
+    .action-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      color: #344054;
+    }
+
+    .check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #b8c4d6;
+      display: grid;
+      place-items: center;
+      color: #365273;
+      font-size: 14px;
+      font-weight: 800;
+      background: white;
+      flex: 0 0 auto;
+    }
+
+    .message-bubble {
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.98);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .message-bubble small {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .assistant-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: inline-block;
+    }
+
+    .safety {
+      padding: 18px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,100,103,0.14), rgba(255,100,103,0.06));
+      border: 1px solid rgba(255,100,103,0.18);
+      display: grid;
+      gap: 12px;
+    }
+
+    .safety h4 { color: #bf1f2d; }
+
+    .safety-list { display: grid; gap: 10px; }
+
+    .safety-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #7a2430;
+      background: rgba(255,255,255,0.58);
+      border: 1px solid rgba(255,100,103,0.12);
+      padding: 12px 14px;
+      border-radius: 18px;
+    }
+
+    .footer-cta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .quote {
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 70ch;
+      margin: 18px auto 0;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1080px) {
+      .hero { grid-template-columns: 1fr; }
+      .problem-grid, .layer-grid { grid-template-columns: 1fr; }
+      .tv-shell { padding: 30px 24px; min-height: auto; }
+      .tv-screen { border-width: 8px; }
+      .persona-grid, .action-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .page-shell { padding: 16px 14px 56px; }
+      .topbar, .section-head, .demo-controls, .ui-top, .screen-title { flex-direction: column; align-items: stretch; }
+      .metrics, .sim-grid, .indicators { grid-template-columns: 1fr; }
+      .source-grid { grid-template-columns: repeat(2, 1fr); }
+      .tv-shell { border-radius: 34px; }
+      .tv-screen { border-radius: 26px; padding: 16px; }
+      .hero-card, .hero-side, .info-card { padding: 20px; }
+      .screen-title h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">✦</div>
+        <div>
+          <div>LifeTest Channel</div>
+          <div style="font-size:13px;color:var(--muted);font-weight:500;">AI Life Agent Demo</div>
+        </div>
+      </div>
+      <nav class="topnav">
+        <a class="nav-chip" href="#problem">Problem</a>
+        <a class="nav-chip" href="#layers">System</a>
+        <a class="nav-chip" href="#demo">Interactive Demo</a>
+        <a class="nav-chip" href="#closing">Closing</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow"><span class="pulse"></span> Live Product Broadcast</div>
+        <h1>Test your life<br>before you live it.</h1>
+        <p class="hero-sub">
+          LifeTest is an AI Life Agent that helps users compare future paths, understand regret risk,
+          and turn decisions into action — from relocation and relationships to everyday choices.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Open Interactive Demo</a>
+          <a class="btn btn-secondary" href="#layers">View Product Logic</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>3</strong><span>Decision layers</span></div>
+          <div class="metric"><strong>4</strong><span>Interactive scenarios</span></div>
+          <div class="metric"><strong>1</strong><span>Unified AI workflow</span></div>
+        </div>
+      </div>
+      <div class="hero-side hero-card">
+        <div class="mini-header">
+          <h3>Why this matters</h3>
+          <div class="signal">Preview mode</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title"><span class="dot-icon">◎</span> The problem</div>
+          <p>People do not lack advice. They lack foresight. Life-changing choices are still made with uncertainty, emotion, and fragmented information.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title"><span class="dot-icon">↔</span> The product</div>
+          <p>An AI system that understands the user, simulates multiple futures, and generates execution plans with a built-in safety net.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title"><span class="dot-icon">⚑</span> The promise</div>
+          <p>From moving to Sydney, to deciding whether to break up, to choosing tonight’s dinner — every decision becomes more visible and actionable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="section-head">
+        <div>
+          <h2>Problem & opportunity</h2>
+          <p>Students and young professionals face growing decision pressure across career, relationships, and mobility. Existing tools offer advice, but not a personalized preview of consequences.</p>
+        </div>
+      </div>
+      <div class="problem-grid">
+        <div class="info-card">
+          <h3>Choice overload</h3>
+          <p>Users face too many options and too much information. Overthinking replaces clarity, especially in high-stakes decisions.</p>
+        </div>
+        <div class="info-card">
+          <h3>Fear of regret</h3>
+          <p>People are often less afraid of being wrong than of realizing later that they chose the wrong path and lost time.</p>
+        </div>
+        <div class="info-card">
+          <h3>Current gaps</h3>
+          <ul>
+            <li>Friends are emotional and biased</li>
+            <li>Search results are fragmented</li>
+            <li>Generic AI lacks personal context</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="layers">
+      <div class="section-head">
+        <div>
+          <h2>The AI Life Agent system</h2>
+          <p>A three-layer architecture that moves from understanding the user to simulating futures and guiding execution.</p>
+        </div>
+      </div>
+      <div class="layer-grid">
+        <div class="info-card">
+          <h3>1. Persona Engine</h3>
+          <p>Builds a decision model from personality traits, values, connected data sources, and behavioral preferences.</p>
+        </div>
+        <div class="info-card">
+          <h3>2. Life A/B Simulator</h3>
+          <p>Creates parallel future paths, compares likely outcomes, and translates uncertainty into a readable regret score.</p>
+        </div>
+        <div class="info-card">
+          <h3>3. Action Layer</h3>
+          <p>Turns decisions into communication scripts, task roadmaps, and fallback strategies so users can move forward safely.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="section-head">
+        <div>
+          <h2>Interactive demo</h2>
+          <p>Switch between scenarios and screens to explore how the same AI decision workflow adapts to long-term, emotional, and everyday choices.</p>
+        </div>
+      </div>
+
+      <div class="demo-wrap">
+        <div class="demo-controls">
+          <div class="tabs" role="tablist" aria-label="Screen tabs">
+            <button class="tab active" data-screen="persona">Persona Engine</button>
+            <button class="tab" data-screen="simulation">Life A/B Simulator</button>
+            <button class="tab" data-screen="action">Action Layer</button>
+          </div>
+          <div class="demo-status"><span class="pulse"></span> Live scenario switching enabled</div>
+        </div>
+
+        <div class="tv-shell">
+          <div class="tv-topline">
+            <div>LIFETEST CHANNEL</div>
+            <div class="tv-live"><span class="pulse"></span> NOW LIVE</div>
+          </div>
+          <div class="tv-screen">
+            <div id="screen-root" class="tv-ui fade-in"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="closing">
+      <div class="section-head">
+        <div>
+          <h2>Closing</h2>
+          <p>LifeTest is not just an advice tool. It is a structured decision experience that helps users preview possible futures and choose with more confidence.</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <p class="quote">
+          “With LifeTest, you don’t just make decisions — you test your life before you live it.”
+        </p>
+        <div class="footer-cta">
+          <a class="btn btn-primary" href="#demo">Try the demo again</a>
+          <a class="btn btn-secondary" href="#problem">Back to top sections</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const scenarios = {
+      relocation: {
+        label: 'Relocation',
+        title: 'Life Simulation',
+        subtitle: 'Compare your future paths',
+        mode: 'Decision mode: Relocation',
+        status: 'AI is analyzing your decision...',
+        chips: [
+          { key: 'pathA', label: 'Path A: Sydney' },
+          { key: 'pathB', label: 'Path B: Hong Kong' }
+        ],
+        persona: {
+          summary: 'You prioritize long-term growth over short-term comfort, but tend to avoid high-risk uncertainty.',
+          risk: 'Cautious → Adventurous',
+          riskValue: 58,
+          values: ['Career', 'Freedom', 'Stability', 'Experience'],
+          sources: [
+            ['📅', 'Calendar'], ['💬', 'Messages'], ['📍', 'Location'], ['💳', 'Spending']
+          ],
+          stats: [
+            ['Growth priority', 'High'], ['Uncertainty tolerance', 'Moderate'], ['Past regret pattern', 'Missed opportunities']
+          ]
+        },
+        simulation: {
+          pathA: {
+            title: 'Path A',
+            option: 'Move to Sydney',
+            recommended: true,
+            badge: 'Recommended',
+            city: 'sydney',
+            indicators: [['💰','Income'], ['♡','Happiness'], ['👥','Social life']],
+            regretPercent: 28,
+            regretLabel: 'Low regret risk',
+            regretMeta: 'Aligns with your growth preference and long-term curiosity.',
+            tone: 'Growth-oriented'
+          },
+          pathB: {
+            title: 'Path B',
+            option: 'Stay in Hong Kong',
+            recommended: false,
+            badge: 'Stable',
+            city: 'hongkong',
+            indicators: [['💰','Income'], ['♡','Happiness'], ['👥','Social life']],
+            regretPercent: 67,
+            regretLabel: 'Moderate regret risk',
+            regretMeta: 'Offers comfort now, but may reinforce a pattern of playing safe.',
+            tone: 'Comfort-oriented'
+          }
+        },
+        action: {
+          title: 'Next Step',
+          subtitle: 'Turn the decision into a concrete plan',
+          tasks: ['Prepare documents', 'Apply for visa', 'Contact university', 'Financial planning'],
+          message: 'Hi Mom, I’ve been thinking seriously about moving abroad, and I want to explain why this feels important for my future...',
+          safety: ['Return plan', 'Financial fallback', 'Alternative options']
+        }
+      },
+      relationship: {
+        label: 'Relationship',
+        title: 'Relationship Decision',
+        subtitle: 'Compare your emotional paths',
+        mode: 'Decision mode: Relationship',
+        status: 'AI is analyzing your emotional patterns...',
+        chips: [
+          { key: 'pathA', label: 'Path A: Stay Together' },
+          { key: 'pathB', label: 'Path B: Break Up' }
+        ],
+        persona: {
+          summary: 'You value emotional security, but prolonged conflict tends to drain your mental energy more than temporary loneliness.',
+          risk: 'Attachment → Independence',
+          riskValue: 51,
+          values: ['Trust', 'Growth', 'Peace', 'Self-respect'],
+          sources: [
+            ['💬', 'Chats'], ['📝', 'Notes'], ['🎧', 'Mood logs'], ['📞', 'Call history']
+          ],
+          stats: [
+            ['Conflict sensitivity', 'High'], ['Need for stability', 'High'], ['Growth readiness', 'Moderate']
+          ]
+        },
+        simulation: {
+          pathA: {
+            title: 'Path A',
+            option: 'Stay Together',
+            recommended: false,
+            badge: 'Comfort',
+            city: 'heart',
+            indicators: [['💛','Emotional stability'], ['🔁','Conflict frequency'], ['🧠','Mental load']],
+            regretPercent: 63,
+            regretLabel: 'Moderate regret risk',
+            regretMeta: 'Protects emotional comfort, but may prolong unresolved patterns.',
+            tone: 'Comfort-oriented'
+          },
+          pathB: {
+            title: 'Path B',
+            option: 'Break Up',
+            recommended: true,
+            badge: 'Recommended',
+            city: 'breakup',
+            indicators: [['🌱','Personal growth'], ['😔','Loneliness risk'], ['💡','New opportunities']],
+            regretPercent: 34,
+            regretLabel: 'Lower regret risk',
+            regretMeta: 'More aligned with your long-term self-development and emotional recovery.',
+            tone: 'Growth-oriented'
+          }
+        },
+        action: {
+          title: 'Next Step',
+          subtitle: 'Move with clarity and emotional safety',
+          tasks: ['Set your boundary', 'Draft the conversation', 'Choose the right timing', 'Lean on support network'],
+          message: 'I care about what we shared, but I no longer feel this relationship is helping either of us grow in a healthy way...',
+          safety: ['No-contact plan', 'Emotional support list', 'Recovery routine']
+        }
+      },
+      daily: {
+        label: 'Daily Life',
+        title: 'Daily Decision',
+        subtitle: 'Make small choices feel easier',
+        mode: 'Decision mode: Everyday life',
+        status: 'AI is analyzing your daily habits...',
+        chips: [
+          { key: 'pathA', label: 'Path A: Eat Salad' },
+          { key: 'pathB', label: 'Path B: Eat Burger' }
+        ],
+        persona: {
+          summary: 'You enjoy comfort food, but usually feel better about yourself when your choices align with your health goals.',
+          risk: 'Discipline → Indulgence',
+          riskValue: 64,
+          values: ['Health', 'Convenience', 'Enjoyment', 'Balance'],
+          sources: [
+            ['🍽️', 'Food logs'], ['📍', 'Nearby spots'], ['💪', 'Activity'], ['🛒', 'Orders']
+          ],
+          stats: [
+            ['Health consistency', 'Moderate'], ['Energy awareness', 'High'], ['Impulse tendency', 'Medium']
+          ]
+        },
+        simulation: {
+          pathA: {
+            title: 'Path A',
+            option: 'Eat Salad',
+            recommended: true,
+            badge: 'Recommended',
+            city: 'salad',
+            indicators: [['🥗','Health'], ['⚡','Energy'], ['😊','Mood']],
+            regretPercent: 18,
+            regretLabel: 'Very low regret risk',
+            regretMeta: 'Fits your healthy habits and usually improves your evening energy.',
+            tone: 'Balanced'
+          },
+          pathB: {
+            title: 'Path B',
+            option: 'Eat Burger',
+            recommended: false,
+            badge: 'Tempting',
+            city: 'burger',
+            indicators: [['🍔','Satisfaction'], ['😴','Energy drop'], ['⚖️','Health impact']],
+            regretPercent: 54,
+            regretLabel: 'Short-term reward',
+            regretMeta: 'Delivers instant comfort, but often leads to slight long-term regret.',
+            tone: 'Short-term comfort'
+          }
+        },
+        action: {
+          title: 'Next Step',
+          subtitle: 'Turn the choice into an easy routine',
+          tasks: ['Pick nearby option', 'Place the order', 'Add a healthy side', 'Plan dinner balance'],
+          message: 'Go with the salad bowl today — it supports your energy goal, and you can still choose a satisfying dressing or side.',
+          safety: ['Healthy snack backup', 'Budget-friendly option', 'Flexible dinner plan']
+        }
+      },
+      career: {
+        label: 'Career',
+        title: 'Career Decision',
+        subtitle: 'Compare growth against security',
+        mode: 'Decision mode: Career switch',
+        status: 'AI is analyzing your work priorities...',
+        chips: [
+          { key: 'pathA', label: 'Path A: Switch Field' },
+          { key: 'pathB', label: 'Path B: Stay Current' }
+        ],
+        persona: {
+          summary: 'You are motivated by growth and novelty, but you need a visible safety net before making high-uncertainty career moves.',
+          risk: 'Security → Exploration',
+          riskValue: 61,
+          values: ['Growth', 'Purpose', 'Stability', 'Learning'],
+          sources: [
+            ['📄', 'Resume'], ['📆', 'Calendar'], ['💼', 'Job saves'], ['🧠', 'Skill notes']
+          ],
+          stats: [
+            ['Growth urgency', 'High'], ['Financial caution', 'High'], ['Learning momentum', 'Strong']
+          ]
+        },
+        simulation: {
+          pathA: {
+            title: 'Path A',
+            option: 'Transfer Job Field',
+            recommended: true,
+            badge: 'Recommended',
+            city: 'careerup',
+            indicators: [['📈','Growth'], ['🧠','Learning'], ['💰','Income path']],
+            regretPercent: 31,
+            regretLabel: 'Lower regret risk',
+            regretMeta: 'Better aligned with your long-term ambition, despite short-term volatility.',
+            tone: 'Growth-oriented'
+          },
+          pathB: {
+            title: 'Path B',
+            option: 'Stay Current Role',
+            recommended: false,
+            badge: 'Stable',
+            city: 'careerstay',
+            indicators: [['🛡️','Security'], ['🔁','Routine'], ['💤','Stagnation']],
+            regretPercent: 65,
+            regretLabel: 'Moderate regret risk',
+            regretMeta: 'Maintains security but may increase stagnation over time.',
+            tone: 'Security-oriented'
+          }
+        },
+        action: {
+          title: 'Next Step',
+          subtitle: 'Structure the transition with less risk',
+          tasks: ['Map target skills', 'Build portfolio proof', 'Apply to 5 roles', 'Create transition timeline'],
+          message: 'I’m exploring a field change because I want my next role to better match the kind of problems I want to solve long term...',
+          safety: ['6-month runway', 'Parallel applications', 'Fallback role shortlist']
+        }
+      }
+    };
+
+    const screenRoot = document.getElementById('screen-root');
+    const screenTabs = document.querySelectorAll('.tab');
+    let currentScreen = 'persona';
+    let currentScenario = 'relocation';
+
+    function renderSkyline(type) {
+      if (type === 'sydney') {
+        return `
+          <div class="city-art">
+            <div class="opera"><span></span><span></span><span></span></div>
+          </div>`;
+      }
+      if (type === 'hongkong') {
+        return `
+          <div class="city-art">
+            <div class="skyline">
+              <div class="tower" style="height:26px"></div>
+              <div class="tower" style="height:34px"></div>
+              <div class="tower" style="height:42px"></div>
+              <div class="tower" style="height:54px"></div>
+              <div class="tower" style="height:46px"></div>
+              <div class="tower" style="height:30px"></div>
+            </div>
+          </div>`;
+      }
+      if (type === 'heart') {
+        return `
+          <div class="city-art" style="display:grid;place-items:center;font-size:44px;color:#ff7eb6;">❤︎</div>`;
+      }
+      if (type === 'breakup') {
+        return `
+          <div class="city-art" style="display:grid;place-items:center;font-size:44px;color:#ff6467;">♡</div>`;
+      }
+      if (type === 'salad') {
+        return `
+          <div class="city-art" style="display:grid;place-items:center;font-size:42px;color:#40c79a;">🥗</div>`;
+      }
+      if (type === 'burger') {
+        return `
+          <div class="city-art" style="display:grid;place-items:center;font-size:42px;color:#ff9f43;">🍔</div>`;
+      }
+      if (type === 'careerup') {
+        return `
+          <div class="city-art" style="display:grid;place-items:center;font-size:42px;color:#6b8ecf;">📈</div>`;
+      }
+      return `
+        <div class="city-art" style="display:grid;place-items:center;font-size:42px;color:#667085;">💼</div>`;
+    }
+
+    function scenarioSwitcher() {
+      return `
+        <div class="scenario-switch">
+          ${Object.entries(scenarios).map(([key, value]) => `
+            <button class="scenario-chip ${key === currentScenario ? 'active' : ''}" data-scenario="${key}">${value.label}</button>
+          `).join('')}
+        </div>`;
+    }
+
+    function renderPersona(data) {
+      return `
+        <div class="ui-top">
+          <div class="profile">
+            <div class="avatar"></div>
+            <div>
+              <h3>Your Decision Logic</h3>
+              <p>${data.mode}</p>
+            </div>
+          </div>
+          <div class="status-pill">${data.status}</div>
+        </div>
+        <div class="screen-title">
+          <div>
+            <h2>${data.title}</h2>
+            <p>${data.subtitle}</p>
+          </div>
+          <div class="screen-mode">Persona screen</div>
+        </div>
+        ${scenarioSwitcher()}
+        <div class="panel-grid persona-grid">
+          <div class="panel-card summary-card">
+            <h4>AI Summary</h4>
+            <div class="ai-summary">${data.persona.summary}</div>
+            <div class="stat-line">
+              <div class="stat-head"><span>Risk tolerance</span><span>${data.persona.risk}</span></div>
+              <div class="slider-track"><div class="slider-fill" style="width:${data.persona.riskValue}%"></div></div>
+            </div>
+            <div>
+              <div class="stat-head" style="margin-bottom:8px;"><span>Core values</span><span>${data.persona.values.length} tags</span></div>
+              <div class="tag-row">${data.persona.values.map(v => `<span class="tag">${v}</span>`).join('')}</div>
+            </div>
+            <div>
+              <div class="stat-head" style="margin-bottom:8px;"><span>Data sources</span><span>Connected</span></div>
+              <div class="source-grid">
+                ${data.persona.sources.map(([icon, label]) => `
+                  <div class="source-pill"><span class="source-icon">${icon}</span><span>${label}</span></div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="side-stack">
+            ${data.persona.stats.map(([value, label]) => `
+              <div class="mini-stat"><strong>${label}</strong><span>${value}</span></div>
+            `).join('')}
+            <div class="panel-card" style="padding:16px;">
+              <div class="stat-head" style="margin-bottom:6px;"><span>System state</span><span>Ready</span></div>
+              <p style="margin:0;color:var(--muted);line-height:1.6;font-size:14px;">The Persona Engine continuously updates your decision model using recent preferences, patterns, and priorities.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSimulation(data) {
+      const a = data.simulation.pathA;
+      const b = data.simulation.pathB;
+      return `
+        <div class="ui-top">
+          <div class="profile">
+            <div class="avatar"></div>
+            <div>
+              <h3>Comparison in progress</h3>
+              <p>${data.mode}</p>
+            </div>
+          </div>
+          <div class="status-pill">${data.status}</div>
+        </div>
+        <div class="screen-title">
+          <div>
+            <h2>${data.title}</h2>
+            <p>${data.subtitle}</p>
+          </div>
+          <div class="screen-mode">A/B simulation</div>
+        </div>
+        ${scenarioSwitcher()}
+        <div class="panel-grid sim-grid">
+          ${[a,b].map((path, idx) => {
+            const color = path.recommended ? 'var(--green)' : (path.regretPercent > 60 ? 'var(--red)' : 'var(--orange)');
+            return `
+              <div class="panel-card sim-card">
+                <div class="path-head">
+                  <div>
+                    <h4>${path.title}</h4>
+                    <div style="color:var(--muted);font-size:14px;margin-top:4px;">${path.option}</div>
+                  </div>
+                  <span class="${path.recommended ? 'recommended-badge' : 'tone-badge'}">${path.badge}</span>
+                </div>
+                ${renderSkyline(path.city)}
+                <div class="timeline">
+                  <div class="timeline-labels"><span>Now</span><span>3 months</span><span>1 year</span></div>
+                  <div class="timeline-track"><span class="timeline-dot"></span></div>
+                </div>
+                <div class="indicators">
+                  ${path.indicators.map(([icon,label]) => `
+                    <div class="indicator"><div style="font-size:18px;">${icon}</div><span class="label">${label}</span></div>
+                  `).join('')}
+                </div>
+                <div class="ring-box">
+                  <div class="ring" style="--p:${path.regretPercent};--ring-color:${color}">
+                    <div class="ring-text">Regret<br>Score</div>
+                  </div>
+                  <div class="ring-meta">
+                    <div style="font-weight:700;color:#344054;margin-bottom:6px;">${path.regretLabel}</div>
+                    <div>${path.regretMeta}</div>
+                    <div style="margin-top:8px;color:#344054;font-weight:600;">${path.tone}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderAction(data) {
+      return `
+        <div class="ui-top">
+          <div class="profile">
+            <div class="avatar"></div>
+            <div>
+              <h3>Execution support</h3>
+              <p>${data.mode}</p>
+            </div>
+          </div>
+          <div class="status-pill">Action plan ready</div>
+        </div>
+        <div class="screen-title">
+          <div>
+            <h2>${data.action.title}</h2>
+            <p>${data.action.subtitle}</p>
+          </div>
+          <div class="screen-mode">Action layer</div>
+        </div>
+        ${scenarioSwitcher()}
+        <div class="panel-grid action-grid">
+          <div class="panel-card action-card">
+            <h4>Roadmap</h4>
+            <div class="task-list">
+              ${data.action.tasks.map(task => `
+                <div class="task"><div class="check">✓</div><span>${task}</span></div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="action-card">
+            <div class="message-bubble">
+              <small><span class="assistant-dot"></span> AI Assistant</small>
+              <div style="line-height:1.6;color:#344054;">${data.action.message}</div>
+            </div>
+            <div class="safety">
+              <h4>Safety Net</h4>
+              <div class="safety-list">
+                ${data.action.safety.map(item => `
+                  <div class="safety-item"><span class="check" style="border-color:rgba(255,100,103,0.25);color:#bf1f2d;">✓</span><span>${item}</span></div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const data = scenarios[currentScenario];
+      let html = '';
+      if (currentScreen === 'persona') html = renderPersona(data);
+      if (currentScreen === 'simulation') html = renderSimulation(data);
+      if (currentScreen === 'action') html = renderAction(data);
+      screenRoot.classList.remove('fade-in');
+      void screenRoot.offsetWidth;
+      screenRoot.innerHTML = html;
+      screenRoot.classList.add('fade-in');
+
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.screen === currentScreen);
+      });
+
+      document.querySelectorAll('.scenario-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentScenario = btn.dataset.scenario;
+          render();
+        });
+      });
+    }
+
+    screenTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentScreen = btn.dataset.screen;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
